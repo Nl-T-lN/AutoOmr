@@ -20,5 +20,5 @@ jobs:
         huggingface_repo_id: Nitin-Pandey/AutoOmr
         repo_type: space
         space_sdk: docker   
-        hf_token: ${{ secrets.HF_UPLOADS }}
+        hf_token: ${{ secrets.HF_UPLOAD }}
         
