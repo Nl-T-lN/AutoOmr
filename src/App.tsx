@@ -11,7 +11,7 @@ import { AnswerKeyUpload } from './components/AnswerKeyUpload';
 import { ResultsDashboard } from './components/ResultsDashboard';
 import { StudentReports } from './components/StudentReports';
 import { apiClient } from './utils/supabase/client';
-import { toast } from 'sonner@2.0.3';
+import { toast } from 'sonner';
 import { Toaster } from './components/ui/sonner';
 
 export default function App() {

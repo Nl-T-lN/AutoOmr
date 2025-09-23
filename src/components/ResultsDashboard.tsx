@@ -32,7 +32,7 @@ import {
   Eye
 } from 'lucide-react';
 import { AnswerComparison } from './AnswerComparison';
-import { toast } from 'sonner@2.0.3';
+import { toast } from 'sonner';
 
 interface ResultsDashboardProps {
   evaluations: any[];

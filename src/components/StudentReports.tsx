@@ -32,7 +32,7 @@ import {
   FileText,
   Eye
 } from 'lucide-react';
-import { toast } from 'sonner@2.0.3';
+import { toast } from 'sonner';
 import { AnswerComparison } from './AnswerComparison';
 
 interface StudentReportsProps {

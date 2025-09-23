@@ -16,7 +16,7 @@ import {
   BarChart3
 } from 'lucide-react';
 import { apiClient } from '../utils/supabase/client';
-import { toast } from 'sonner@2.0.3';
+import { toast } from 'sonner';
 
 interface AnswerComparisonProps {
   evaluationId: string;
