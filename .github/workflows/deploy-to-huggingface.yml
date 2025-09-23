@@ -1,77 +1,22 @@
-name: Deploy to Hugging Face Spaces
+name: Sync with Hugging Face Hub
 
 on:
   push:
-    branches: [ main, master ]
-  workflow_dispatch:
-
-concurrency:
-  group: hf-deploy
-  cancel-in-progress: true
+    branches:
+      - main   # only deploy when pushing to main
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
+    - name: Checkout repo
+      uses: actions/checkout@v3
+
+    - name: Sync with Hugging Face
+      uses: nateraw/huggingface-sync-action@v0.0.4
       with:
-        fetch-depth: 0
-        lfs: true
-
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '20'
-        cache: 'npm'
-
-    - name: Install dependencies
-      run: npm ci
-
-    - name: Build application
-      run: npm run build
-    
-    - name: Push to Hugging Face Spaces
-      env:
-        HF_TOKEN: ${{ secrets.HF_UPLOAD }}
-      run: |
-        # Configure git
-        git config --global user.email "action@github.com"
-        git config --global user.name "GitHub Action"
-        
-        # Clone the Hugging Face Space repository with authentication
-        git clone https://Nitin-Pandey:${HF_TOKEN}@huggingface.co/spaces/Nitin-Pandey/AutoOmr hf-space
-        cd hf-space
-        
-        # Remove existing files but keep .git directory
-        find . -mindepth 1 -name .git -prune -o -type f -delete
-        find . -mindepth 1 -name .git -prune -o -type d -empty -delete 2>/dev/null || true
-        
-        # Copy all project files to HF space
-        cp -r ../src ./
-        cp ../package*.json ./
-        cp ../tsconfig*.json ./
-        cp ../vite.config.ts ./
-        cp ../tailwind.config.js ./
-        cp ../postcss.config.js ./
-        cp ../index.html ./
-        cp ../README.md ./
-        cp ../Dockerfile ./
-        cp ../nginx.conf ./
-        cp ../huggingface.yaml ./
-        
-        # Copy any additional config files that exist
-        [ -f ../.gitignore ] && cp ../.gitignore ./ || true
-        
-        # Add all changes
-        git add .
-        
-        # Commit and push if there are changes
-        if git diff --staged --quiet; then
-          echo "No changes to deploy"
-        else
-          git commit -m "🚀 Auto-deploy from GitHub Actions - $(date '+%Y-%m-%d %H:%M:%S')"
-          git push origin main
-          echo "✅ Successfully deployed to Hugging Face Spaces!"
-        fi
+        github_repo_id: ${{ github.repository }}
+        huggingface_repo_id: Nitin-Pandey/AutoOmr
+        repo_type: space
+        space_sdk: docker
+        hf_token: ${{ secrets.HF_UPLOADS }}
