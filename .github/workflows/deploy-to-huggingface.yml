@@ -34,7 +34,7 @@ jobs:
     
     - name: Push to Hugging Face Spaces
       env:
-        HF_TOKEN: ${{ secrets.HUGGINGFACE_TOKEN }}
+        HF_TOKEN: ${{ hf_upload }}
       run: |
         # Configure git
         git config --global user.email "action@github.com"
