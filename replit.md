@@ -39,6 +39,9 @@ An automated Optical Mark Recognition (OMR) evaluation system built with React, 
 - Set up Tailwind CSS with PostCSS
 - Configured deployment for autoscale target
 - Added module type specification to package.json
+- Created GitHub Actions workflows for automated deployment to Hugging Face Spaces
+- Set up CI/CD pipeline with build and test automation
+- Configured Hugging Face token as secure environment variable
 
 ## User Preferences
 - Uses modern React patterns with hooks
