@@ -3,20 +3,21 @@ name: Sync with Hugging Face Hub
 on:
   push:
     branches:
-      - main   # only deploy when pushing to main
+      - main
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout repo
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
 
     - name: Sync with Hugging Face
       uses: nateraw/huggingface-sync-action@v0.0.4
       with:
-        github_repo_id: ${{ github.repository }}
-        huggingface_repo_id: Nitin-Pandey/AutoOmr
+        github_repo_id: Nitin-Pandey/AutoOmr   # ✅ use your GH repo
+        huggingface_repo_id: Nitin-Pandey/AutoOmr # ✅ your HF Space repo
         repo_type: space
-        space_sdk: docker
+        space_sdk: gradio
+        # Do NOT set `private: "false"` → that caused your error
         hf_token: ${{ secrets.HF_UPLOAD }}
