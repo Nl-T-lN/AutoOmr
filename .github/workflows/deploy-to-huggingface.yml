@@ -9,6 +9,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+    - name: Debug HF Token
+      run: |
+        if [ -z "${{ secrets.HF_UPLOADS }}" ]; then
+          echo "❌ HF_UPLOADS secret is missing"
+          exit 1
+        else
+          echo "✅ HF_UPLOADS secret is available"
+        fi
     - name: Checkout repo
       uses: actions/checkout@v3
 
@@ -19,4 +27,4 @@ jobs:
         huggingface_repo_id: Nitin-Pandey/AutoOmr
         repo_type: space
         space_sdk: docker
-        hf_token: ${{ secrets.HF_UPLOADS }}
+        hf_token: ${{ secrets.HF_UPLOAD }}
