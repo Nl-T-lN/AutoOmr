@@ -8,6 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
     - name: Checkout repo
       uses: actions/checkout@v4
@@ -15,9 +16,9 @@ jobs:
     - name: Sync with Hugging Face
       uses: nateraw/huggingface-sync-action@v0.0.4
       with:
-        github_repo_id: Nitin-Pandey/AutoOmr   # ✅ use your GH repo
-        huggingface_repo_id: Nitin-Pandey/AutoOmr # ✅ your HF Space repo
+        github_repo_id: Nitin-Pandey/AutoOmr
+        huggingface_repo_id: Nitin-Pandey/AutoOmr
         repo_type: space
-        space_sdk: gradio
-        # Do NOT set `private: "false"` → that caused your error
-        hf_token: ${{ secrets.HF_UPLOAD }}
+        space_sdk: docker   
+        hf_token: ${{ secrets.HF_UPLOADS }}
+        
